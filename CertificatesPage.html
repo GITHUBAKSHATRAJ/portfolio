@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Certificates</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/CertificatesPage.css') }}">
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏆 My Certificates</h1>
+            <p>Professional certifications and achievements</p>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Total Certificates</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Technology</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Cloud Computing</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Project Management</div>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Certificates</button>
+                <button class="filter-btn" data-filter="technology">Technology</button>
+                <button class="filter-btn" data-filter="cloud">Cloud Computing</button>
+                <button class="filter-btn" data-filter="management">Project Management</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+            </div>
+        </div>
+
+        <div class="certificates-grid" id="certificatesGrid">
+            <!-- Technology Certificates -->
+            <div class="certificate-card" data-category="technology">
+                <div class="certificate-badge">Verified</div>
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="JavaScript Certificate" class="certificate-image">
+                <div class="certificate-content">
+                    <h3 class="certificate-title">JavaScript ES6+ Certification</h3>
+                    <p class="certificate-issuer">FreeCodeCamp</p>
+                    <p class="certificate-date">Issued: March 2024</p>
+                    <p class="certificate-description">Advanced JavaScript certification covering ES6+ features, async programming, and modern development practices.</p>
+                    <div class="certificate-actions">
+                        <a href="#" class="btn btn-primary" target="_blank">View Certificate</a>
+                        <a href="/certificates/javascript-cert.pdf" class="btn btn-secondary" download>Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="certificate-card" data-category="technology">
+                <div class="certificate-badge">Verified</div>
+                <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="React Certificate" class="certificate-image">
+                <div class="certificate-content">
+                    <h3 class="certificate-title">React Developer Certification</h3>
+                    <p class="certificate-issuer">Meta (Facebook)</p>
+                    <p class="certificate-date">Issued: February 2024</p>
+                    <p class="certificate-description">Comprehensive React development certification covering hooks, context, and modern React patterns.</p>
+                    <div class="certificate-actions">
+                        <a href="#" class="btn btn-primary" target="_blank">View Certificate</a>
+                        <a href="/certificates/react-cert.pdf" class="btn btn-secondary" download>Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="certificate-card" data-category="technology">
+                <div class="certificate-badge">Verified</div>
+                <div class="file-icon">📄</div>
+                <div class="certificate-content">
+                    <h3 class="certificate-title">Node.js Backend Development</h3>
+                    <p class="certificate-issuer">IBM</p>
+                    <p class="certificate-date">Issued: January 2024</p>
+                    <p class="certificate-description">Server-side JavaScript development with Node.js, Express, and database integration.</p>
+                    <div class="certificate-actions">
+                        <a href="#" class="btn btn-primary" target="_blank">View Certificate</a>
+                        <a href="/certificates/nodejs-cert.pdf" class="btn btn-secondary" download>Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cloud Computing Certificates -->
+            <div class="certificate-card" data-category="cloud">
+                <div class="certificate-badge">AWS</div>
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="AWS Certificate" class="certificate-image">
+                <div class="certificate-content">
+                    <h3 class="certificate-title">AWS Solutions Architect</h3>
+                    <p class="certificate-issuer">Amazon Web Services</p>
+                    <p class="certificate-date">Issued: December 2023</p>
+                    <p class="certificate-description">Professional-level certification for designing distributed systems on AWS.</p>
+                    <div class="certificate-actions">
+                        <a href="#" class="btn btn-primary" target="_blank">View Certificate</a>
+                        <a href="/certificates/aws-cert.pdf" class="btn btn-secondary" download>Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="certificate-card" data-category="cloud">
+                <div class="certificate-badge">Google</div>
+                <img src="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="GCP Certificate" class="certificate-image">
+                <div class="certificate-content">
+                    <h3 class="certificate-title">Google Cloud Professional</h3>
+                    <p class="certificate-issuer">Google Cloud</p>
+                    <p class="certificate-date">Issued: November 2023</p>
+                    <p class="certificate-description">Cloud architecture and infrastructure management on Google Cloud Platform.</p>
+                    <div class="certificate-actions">
+                        <a href="#" class="btn btn-primary" target="_blank">View Certificate</a>
+                        <a href="/certificates/gcp-cert.pdf" class="btn btn-secondary" download>Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="certificate-card" data-category="cloud">
+                <div class="certificate-badge">Azure</div>
+                <div class="file-icon">☁️</div>
+                <div class="certificate-content">
+                    <h3 class="certificate-title">Azure Fundamentals</h3>
+                    <p class="certificate-issuer">Microsoft</p>
+                    <p class="certificate-date">Issued: October 2023</p>
+                    <p class="certificate-description">Foundation-level certification for Microsoft Azure cloud services.</p>
+                    <div class="certificate-actions">
+                        <a href="#" class="btn btn-primary" target="_blank">View Certificate</a>
+                        <a href="/certificates/azure-cert.pdf" class="btn btn-secondary" download>Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Management Certificates -->
+            <div class="certificate-card" data-category="management">
+                <div class="certificate-badge">PMI</div>
+                <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="PMP Certificate" class="certificate-image">
+                <div class="certificate-content">
+                    <h3 class="certificate-title">Project Management Professional</h3>
+                    <p class="certificate-issuer">Project Management Institute</p>
+                    <p class="certificate-date">Issued: September 2023</p>
+                    <p class="certificate-description">Globally recognized certification for project management professionals.</p>
+                    <div class="certificate-actions">
+                        <a href="#" class="btn btn-primary" target="_blank">View Certificate</a>
+                        <a href="/certificates/pmp-cert.pdf" class="btn btn-secondary" download>Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="certificate-card" data-category="management">
+                <div class="certificate-badge">Agile</div>
+                <div class="file-icon">📊</div>
+                <div class="certificate-content">
+                    <h3 class="certificate-title">Scrum Master Certification</h3>
+                    <p class="certificate-issuer">Scrum Alliance</p>
+                    <p class="certificate-date">Issued: August 2023</p>
+                    <p class="certificate-description">Certified Scrum Master with expertise in Agile methodologies.</p>
+                    <div class="certificate-actions">
+                        <a href="#" class="btn btn-primary" target="_blank">View Certificate</a>
+                        <a href="/certificates/scrum-cert.pdf" class="btn btn-secondary" download>Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Design Certificates -->
+            <div class="certificate-card" data-category="design">
+                <div class="certificate-badge">Adobe</div>
+                <img src="https://images.unsplash.com/photo-1558655146-364adaf1fcc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Design Certificate" class="certificate-image">
+                <div class="certificate-content">
+                    <h3 class="certificate-title">Adobe Certified Expert</h3>
+                    <p class="certificate-issuer">Adobe</p>
+                    <p class="certificate-date">Issued: July 2023</p>
+                    <p class="certificate-description">Expert-level certification in Adobe Creative Suite including Photoshop and Illustrator.</p>
+                    <div class="certificate-actions">
+                        <a href="#" class="btn btn-primary" target="_blank">View Certificate</a>
+                        <a href="/certificates/adobe-cert.pdf" class="btn btn-secondary" download>Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="certificate-card" data-category="design">
+                <div class="certificate-badge">UX</div>
+                <div class="file-icon">🎨</div>
+                <div class="certificate-content">
+                    <h3 class="certificate-title">UX Design Certification</h3>
+                    <p class="certificate-issuer">Google</p>
+                    <p class="certificate-date">Issued: June 2023</p>
+                    <p class="certificate-description">User experience design principles and research methodologies.</p>
+                    <div class="certificate-actions">
+                        <a href="#" class="btn btn-primary" target="_blank">View Certificate</a>
+                        <a href="/certificates/ux-cert.pdf" class="btn btn-secondary" download>Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="certificate-card" data-category="technology">
+                <div class="certificate-badge">Database</div>
+                <div class="file-icon">💾</div>
+                <div class="certificate-content">
+                    <h3 class="certificate-title">MongoDB Developer</h3>
+                    <p class="certificate-issuer">MongoDB University</p>
+                    <p class="certificate-date">Issued: May 2023</p>
+                    <p class="certificate-description">NoSQL database design and development with MongoDB.</p>
+                    <div class="certificate-actions">
+                        <a href="#" class="btn btn-primary" target="_blank">View Certificate</a>
+                        <a href="/certificates/mongodb-cert.pdf" class="btn btn-secondary" download>Download</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <h2>No certificates found</h2>
+            <p>Try selecting a different category or view all certificates.</p>
+        </div>
+    </div>
+
+    <script>
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const certificateCards = document.querySelectorAll('.certificate-card');
+        const emptyState = document.getElementById('emptyState');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+
+                const filter = button.getAttribute('data-filter');
+                let visibleCount = 0;
+
+                certificateCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'block';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Show empty state if no certificates match filter
+                if (visibleCount === 0) {
+                    emptyState.style.display = 'block';
+                } else {
+                    emptyState.style.display = 'none';
+                }
+            });
+        });
+
+        // Add click tracking for certificate actions
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                if (button.textContent.includes('View Certificate')) {
+                    // In a real application, this would track certificate views
+                    console.log('Certificate viewed:', button.closest('.certificate-card').querySelector('.certificate-title').textContent);
+                } else if (button.textContent.includes('Download')) {
+                    // In a real application, this would track certificate downloads
+                    console.log('Certificate downloaded:', button.closest('.certificate-card').querySelector('.certificate-title').textContent);
+                }
+            });
+        });
+
+        // Add smooth animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Initially hide cards for animation
+        certificateCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

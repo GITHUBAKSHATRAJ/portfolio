@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Portfolio Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+</head>
+<body>
+    <div class="container">
+
+
+        <!-- Admin Dashboard -->
+        <div class="admin-dashboard" id="adminDashboard">
+            <div class="admin-header">
+                <h1>🚀 Admin Panel</h1>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="showTab('dashboard', this)">Dashboard</button>
+                <button class="tab-btn" onclick="showTab('projects', this)">Projects</button>
+                <button class="tab-btn" onclick="showTab('certificates', this)">Certificates</button>
+                <button class="tab-btn" onclick="showTab('feedback', this)">Feedback</button>
+            </div>
+
+
+
+            <!-- Dashboard Tab -->
+            <div class="tab-content active" id="dashboard">
+                <h2>📊 Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="projectCount">0</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="certificateCount">0</div>
+                        <div class="stat-label">Certificates</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="feedbackCount">0</div>
+                        <div class="stat-label">Feedback Items</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="lastUpdate">Today</div>
+                        <div class="stat-label">Last Updated</div>
+                    </div>
+                </div>
+                
+                <h3>Recent Activity</h3>
+                <div id="recentActivity">
+                    <p>No recent activity</p>
+                </div>
+            </div>
+
+
+
+            <!-- Projects Tab -->
+            <div class="tab-content" id="projects">
+                <h2>💼 Manage Projects</h2>
+                <div id="projectAlert" class="alert"></div>
+                
+                <h3>Add New Project</h3>
+                <form id="projectForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="projectTitle">Project Title:</label>
+                            <input type="text" id="projectTitle" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectDescription">Description:</label>
+                            <textarea id="projectDescription" class="form-control" rows="4" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectGithub">GitHub URL:</label>
+                            <input type="url" id="projectGithub" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="projectLive">Live Preview URL:</label>
+                            <input type="url" id="projectLive" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="projectCategory">Project Category:</label>
+                            <input type="text" id="projectCategory" class="form-control" required>
+                        </div>                        
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="techInput">Tech Stack:</label>
+                        <input type="text" id="techInput" class="form-control" placeholder="Type technology and press Enter">
+                        <div class="tech-tags" id="techTags"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Project Screenshots:</label>
+                        <div class="upload-area" onclick="document.getElementById('projectImages').click()">
+                            <div>📸 Click to upload images or drag & drop</div>
+                            <input type="file" id="projectImages" name="projectImages" multiple accept="image/*" style="display: none;">
+
+                        </div>
+                        <div id="imagePreview" class="image-preview-list"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">Add Project</button>
+                </form>
+
+                <h3>Existing Projects</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Tech Stack</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="projectsList">
+                            {% for project in projects %}
+                            <tr>
+                                <td>{{ project.title }}</td>
+                                <td>{{ project.techStack | join(', ') }}</td>
+                                <td>{{ project.created }}</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary btn-small" onclick="editProject('{{ project._id }}')">Edit</button>
+                                        <button class="btn btn-danger btn-small" onclick="deleteProject('{{ project._id }}')">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+
+
+            <!-- Certificates Tab -->
+            <div class="tab-content" id="certificates">
+                <h2>🏆 Manage Certificates</h2>
+                <div id="certificateAlert" class="alert"></div>
+                
+                <h3>Add New Certificate</h3>
+                <form id="certificateForm">
+                    <div class="form-group">
+                        <label for="certTitle">Certificate Title:</label>
+                        <input type="text" id="certTitle" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="certIssuer">Issuer:</label>
+                        <input type="text" id="certIssuer" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="certCategory">Category:</label>
+                        <input type="text" id="certCategory" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="certDescription">Description:</label>
+                        <textarea id="certDescription" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Certificate File:</label>
+                        <div class="upload-area" onclick="document.getElementById('certFile').click()">
+                            <div>📄 Click to upload certificate PDF/Image</div>
+                            <input type="file" id="certFile" name="certFile" accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+                        </div>
+                        <div id="certPreview" class="image-preview-list"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Add Certificate</button>
+
+
+                <h3>Existing Certificates</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Issuer</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="certificatesList"></tbody>
+                </table>
+            </div>
+
+
+
+
+            <!-- Feedback Tab -->
+            <div class="tab-content" id="feedback">
+                <h2>💬 Manage Feedback</h2>
+                <div id="feedbackAlert" class="alert"></div>
+                
+                <h3>Project Feedback</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rating</th>
+                            <th>Comment</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="feedbackList"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalMessage">Are you sure you want to proceed?</h3>
+            <div class="modal-buttons">
+                <button class="btn btn-danger" id="modalConfirmBtn">Yes</button>
+                <button class="btn btn-primary" id="modalCancelBtn">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/AdminPanel.js') }}"></script>
+</body>
+</html>

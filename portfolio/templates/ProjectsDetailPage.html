@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Pro - Project Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ProjectDetailPage.css') }}">
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="project-title">{{ project.title }}</h1>
+            <p class="project-subtitle">{{ project.subtitle }}</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>Project Overview</h2>
+                <p class="description">{{project.description}}</p>
+
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="tech-stack">
+                {% for tech in project.tech_stack %}
+                    <span class="tech-item">{{ tech }}</span>
+                {% endfor %}
+            </div>
+            
+
+            <div class="section">
+                <h2>Project Gallery</h2>
+                <div class="gallery">
+                    <div class="gallery-container">
+                    <img src="{{ url_for('static', filename='image/' + project.image_filename) }}" alt="{{ project.title }} "  style="max-width: 100%; height: auto;" >
+                    </div>
+                    <div class="gallery-nav">
+                        <span class="gallery-dot active" onclick="currentSlide(1)"></span>
+                        <span class="gallery-dot" onclick="currentSlide(2)"></span>
+                        <span class="gallery-dot" onclick="currentSlide(3)"></span>
+                        <span class="gallery-dot" onclick="currentSlide(4)"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>View Project</h2>
+                <div class="buttons">
+                    <a href="https://github.com/username/taskflow-pro" target="_blank" class="btn btn-primary">
+                        📁 View on GitHub
+                    </a>
+                    <a href="https://taskflow-pro-demo.netlify.app" target="_blank" class="btn btn-secondary">
+                        🚀 Live Preview
+                    </a>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Project Feedback</h2>
+                <div class="feedback-section">
+                    <form id="feedbackForm">
+                        <div class="rating-container">
+                            <label class="rating-label">Rate this project:</label>
+                            <div class="stars">
+                                <span class="star" data-rating="1">★</span>
+                                <span class="star" data-rating="2">★</span>
+                                <span class="star" data-rating="3">★</span>
+                                <span class="star" data-rating="4">★</span>
+                                <span class="star" data-rating="5">★</span>
+                            </div>
+                        </div>
+                        
+                        <textarea class="comment-box" placeholder="Share your thoughts about this project..." id="commentText"></textarea>
+                        
+                        <button type="submit" class="submit-btn">Submit Feedback</button>
+                    </form>
+                </div>
+
+                <div class="comments-section" id="commentsSection">
+                    {% for fb in feedback %}
+                        <div class="comment">
+                            <strong>Rating:</strong> {{ fb.rating }} ★<br>
+                            <p>{{ fb.comment }}</p>
+                        </div>
+                    {% endfor %}                    
+                    <div id="commentsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/ProjectsDetailPage.js') }}"></script>
+</body>
+</html>
